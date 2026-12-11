@@ -86,10 +86,8 @@
     <div class="auth-section">
       <div id="auth-status" class="auth-status"></div>
       <form id="auth-login-area" class="auth-login-area" onsubmit="event.preventDefault()">
-        <p class="auth-help" style="margin:0 0 8px;font-size:.78rem;line-height:1.35;opacity:.85;text-align:center">
-        Xisaab ma lihid? Qor magac iyo 4 lambar oo aad xusuusan doonto, kadib riix <b>Gal / Diiwaangeli</b>.<br>
-        Marka xigta, isla magaca iyo lambarka geli.
-      </p>
+        <div class="auth-title">Soo gal</div>
+        <p class="auth-help">Marka ugu horreysa: qor <b>magac</b> iyo <b>4 lambar</b> oo aad xusuusan doonto.<br>Marka xigta: isla kuwaas geli.</p>
         <div class="auth-row">
           <input id="auth-name-input" type="text" placeholder="Magacaaga" aria-label="Magacaaga" maxlength="15" autocomplete="username" class="auth-input" />
           <input id="auth-pin-input" type="password" placeholder="PIN (4 lambar)" aria-label="PIN afar lambar ah" maxlength="4" pattern="\d{4}" inputmode="numeric" autocomplete="current-password" class="auth-input auth-pin" />

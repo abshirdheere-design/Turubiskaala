@@ -2272,3 +2272,52 @@ body:has(#setup-screen.active .auth-status .auth-logged-in) > #hdr-online-users 
   #game-screen.active .opened-set .card .cs { font-size: 10px !important; line-height: 1 !important; }
   #game-screen.active .opened-set .card .cv-bot { display: none !important; }
 }
+
+/* FIX v12 - foomka soo gelitaanka oo qurux badan (kaarka, goobaha madow, badhan dahab ah, khaladka oo muuqda) */
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-section {
+  width: 100% !important; max-width: 340px !important; margin: 0 auto !important;
+  padding: 18px 16px 16px !important; box-sizing: border-box !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02)) !important;
+  border: 1px solid rgba(212,160,23,.30) !important; border-radius: 18px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35) !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-title {
+  text-align: center; color: var(--gold, #d4a017); font-weight: 800; font-size: 1.05rem;
+  letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-help {
+  margin: 0 0 14px !important; font-size: .82rem !important; line-height: 1.55 !important;
+  color: #aeb8be !important; opacity: 1 !important; text-align: center !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-help b { color: #f4d27a; font-weight: 700; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-row {
+  display: flex !important; flex-direction: column !important; gap: 10px !important;
+  width: 100% !important; margin: 0 0 10px !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-input {
+  width: 100% !important; height: 48px !important; box-sizing: border-box !important;
+  padding: 0 16px !important; font-size: 1rem !important; color: #fff !important;
+  background: #0d171c !important; border: 1px solid #2d3d46 !important; border-radius: 12px !important;
+  outline: none !important; transition: border-color .15s, box-shadow .15s !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-input::placeholder { color: #6b7a83 !important; letter-spacing: normal !important; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-input:focus {
+  border-color: var(--gold, #d4a017) !important; box-shadow: 0 0 0 3px rgba(212,160,23,.18) !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-pin { flex: 0 0 auto !important; text-align: left !important; letter-spacing: .35em !important; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-btn-row { margin: 4px 0 0 !important; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth, #setup-screen:not(:has(.auth-status .auth-logged-in)) #btn-auth-register {
+  width: 100% !important; min-width: 0 !important; height: 50px !important; box-sizing: border-box !important;
+  font-size: 1rem !important; font-weight: 800 !important; letter-spacing: .03em !important;
+  color: #1a1400 !important; background: linear-gradient(180deg, #f6cf55, #d4a017) !important;
+  border: 0 !important; border-radius: 12px !important; box-shadow: 0 6px 16px rgba(212,160,23,.28) !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth:active { transform: translateY(1px); }
+/* Khaladka (PIN khalad, magac la qaatay) ha is qarin */
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-error {
+  display: block !important; min-height: 0 !important; margin: 10px 0 0 !important;
+  color: #ff7a6e !important; font-size: .82rem !important; text-align: center !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-error:empty { display: none !important; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-row[style*="display:none"],
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-row[style*="display: none"] { display: none !important; }  /* safka Facebook ee la qariyay */
