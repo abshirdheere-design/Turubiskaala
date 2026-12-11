@@ -1260,6 +1260,11 @@ function renderHand() {
       el.style.boxShadow = '0 0 12px #ffcc00';
       el.style.borderRadius = '8px';
     }
+    if (card.group) {
+      el.classList.add('has-group');
+      el.dataset.group = String(card.group);
+      el.style.setProperty('--gc', GROUP_COLORS[(card.group - 1) % GROUP_COLORS.length]);
+    }
     el.addEventListener('click', () => toggleCard(idx));
     el.draggable = true;
     el.addEventListener('dragstart', (e) => {
@@ -1535,15 +1540,50 @@ function handleDrop(targetIdx) {
   renderHand();
 }
 
+const GROUP_COLORS = ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f', '#9b59b6', '#e67e22'];
+let sortMode = 'suit';   // 'suit' = summada, 'rank' = lambarka (Kd Ks Kh Kc isku xiga)
+
 function handleSort() {
   const vOrder = { '6': 6, '7': 7, '8': 8, '9': 9, '10': 10, 'j': 11, 'q': 12, 'k': 13, 'a': 14, 'J': 11, 'Q': 12, 'K': 13, 'A': 14 };
   const sOrder = { '♠': 4, '♥': 3, '♦': 2, '♣': 1 };
-  myHand.sort((a, b) => {
-    const sA = sOrder[a.suit] || 0, sB = sOrder[b.suit] || 0;
-    if (a.suit !== b.suit) return sB - sA;
-    return (vOrder[a.value] || 0) - (vOrder[b.value] || 0);
-  });
+  if (sortMode === 'suit') {
+    myHand.sort((a, b) => {
+      const sA = sOrder[a.suit] || 0, sB = sOrder[b.suit] || 0;
+      if (a.suit !== b.suit) return sB - sA;
+      return (vOrder[a.value] || 0) - (vOrder[b.value] || 0);
+    });
+    sortMode = 'rank';
+    showNotification('Sort: summada (♠ ♥ ♦ ♣). Mar kale riix = lambarka.');
+  } else {
+    myHand.sort((a, b) => {
+      const vA = vOrder[a.value] || 0, vB = vOrder[b.value] || 0;
+      if (vA !== vB) return vB - vA;
+      return (sOrder[b.suit] || 0) - (sOrder[a.suit] || 0);
+    });
+    sortMode = 'suit';
+    showNotification('Sort: lambarka (K K K K, Q Q Q Q...). Mar kale riix = summada.');
+  }
   myHand = myHand.map(c => ({ ...c, selected: false }));
+  renderHand();
+}
+
+// Kooxee: kaararka aad taabatay (la doortay) isku xir, isku dhow, oo midab isku mid ah ku calaamadee. Jiidid lama baahna.
+function handleGroupSelected() {
+  const sel = myHand.filter(c => c.selected);
+  if (sel.length < 2) { showNotification('Taabo 2 kaar ama ka badan, kadib riix Kooxee.'); return; }
+  const firstIdx = myHand.findIndex(c => c.selected);
+  const gid = Math.max(0, ...myHand.map(c => c.group || 0)) + 1;
+  const grouped = sel.map(c => ({ ...c, group: gid, selected: false }));
+  const before = myHand.slice(0, firstIdx);
+  const after = myHand.slice(firstIdx).filter(c => !c.selected);
+  myHand = [...before, ...grouped, ...after];
+  renderHand();
+}
+
+// Ka saar koox: kaararka la doortay kooxdooda ka saar; haddii aan wax la dooran, dhammaan kooxaha tirtir.
+function handleUngroupSelected() {
+  const anySel = myHand.some(c => c.selected);
+  myHand = myHand.map(c => (anySel ? c.selected : true) ? { ...c, group: undefined, selected: false } : c);
   renderHand();
 }
 
@@ -3894,6 +3934,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnReset) btnReset.addEventListener('click', handleReset);
   const btnSort = $('btn-sort');
   if (btnSort) btnSort.addEventListener('click', handleSort);
+  const btnGroupSel = $('btn-group-selected');
+  if (btnGroupSel) btnGroupSel.addEventListener('click', handleGroupSelected);
+  const btnUngroupSel = $('btn-ungroup-selected');
+  if (btnUngroupSel) btnUngroupSel.addEventListener('click', handleUngroupSelected);
   const btnTuur = $('btn-tuur');
   if (btnTuur) btnTuur.addEventListener('click', handleTuur);
 
