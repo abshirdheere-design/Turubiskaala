@@ -2160,248 +2160,115 @@ body:has(#setup-screen.active .auth-status .auth-logged-in) > #hdr-online-users 
   #game-screen.active .my-name-badge { font-size: .76rem !important; padding-inline: 9px !important; }
 }
 
-/* MOBILE FIX v6 — remove the oval table and use the full green play surface. */
+/* MOBILE FIX v7 - nadiif, qoraal yar, ballaaran (CSS keliya) */
 @media (max-width: 768px) {
-  #game-screen.active {
-    background: #087b35 !important;
-  }
+  /* Header: kaliya waxa muhiimka ah */
+  #game-screen.active #hdr-room-label,
+  #game-screen.active #hdr-opened-badge,
+  #game-screen.active .hdr-online-toggle,
+  #game-screen.active .online-dot { display: none !important; }
+  #game-screen.active #hdr-name { max-width: 70px !important; }
+  #game-screen.active #hdr-turn { font-size: .72rem !important; flex: 1 1 auto !important; text-align: center !important; }
 
-  #game-screen.active #table-area {
-    background: #087b35 !important;
-    padding-bottom: 0 !important;
-  }
+  /* Qoraalada yar ee miiska */
+  #game-screen.active .pile-label { display: none !important; }
+  #game-screen.active .piles-center { gap: 22px !important; }
 
-  #game-screen.active .felt-oval {
-    display: none !important;
-  }
+  /* Qoraalka dhibcaha hoose: qari, badhamada oo dhan ayaa ballaarta */
+  #game-screen.active .controls-row .score-info { display: none !important; }
+  #game-screen.active .controls-row .btn-group { flex: 1 1 100% !important; width: 100% !important; }
+  #game-screen.active .btn-group { gap: 6px !important; }
+  #game-screen.active .btn-green,
+  #game-screen.active .btn-gray,
+  #game-screen.active .btn-blue,
+  #game-screen.active .btn-red { height: 42px !important; min-height: 42px !important; font-size: .8rem !important; }
+}
 
-  #game-screen.active .piles-center {
-    top: 42% !important;
+/* MOBILE FIX v8 - safka hoose oo aan go'in, header iyo magacyo waaweyn */
+@media (max-width: 768px) {
+  /* Dherer saxda ah ee iPhone Safari (bar-ka hoose ma qarinayo badhamada) */
+  #game-screen.active { height: 100dvh !important; max-height: 100dvh !important; }
+  #game-screen.active #hand-area {
+    height: calc(204px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
   }
+  #game-screen.active .my-name-badge { bottom: calc(210px + env(safe-area-inset-bottom, 0px)) !important; }
+  #game-screen.active .my-table-sets { bottom: calc(240px + env(safe-area-inset-bottom, 0px)) !important; }
 
-  /* Match the reference layout: vertical player names beside the card stacks. */
-  #game-screen.active .slot-left,
-  #game-screen.active .slot-right {
-    top: 34% !important;
-    width: 30px !important;
-  }
+  /* Badhamada: laba safar oo buuxa */
+  #game-screen.active .btn-green,
+  #game-screen.active .btn-gray,
+  #game-screen.active .btn-blue,
+  #game-screen.active .btn-red,
+  #game-screen.active #btn-force-reset { height: 40px !important; min-height: 40px !important; }
 
-  #game-screen.active .slot-left {
-    left: 17px !important;
-  }
+  /* Header: qoraal weyn oo la akhriyi karo */
+  #game-screen.active #game-header { height: 46px !important; min-height: 46px !important; }
+  #game-screen.active #hdr-name { font-size: .85rem !important; }
+  #game-screen.active #hdr-turn { font-size: .78rem !important; }
+  #game-screen.active #hdr-score { font-size: .82rem !important; }
+  #game-screen.active #btn-game-history,
+  #game-screen.active #btn-exit { font-size: .72rem !important; padding: 5px 8px !important; }
 
-  #game-screen.active .slot-right {
-    right: 17px !important;
-  }
-
+  /* Magacyada Faarax / Jaamac oo waaweyn */
   #game-screen.active .slot-left .player-badge,
   #game-screen.active .slot-right .player-badge {
-    display: block !important;
-    top: 50% !important;
-    width: 16px !important;
-    min-width: 16px !important;
-    max-width: 16px !important;
-    min-height: 96px !important;
-    max-height: 144px !important;
-    padding: 4px 1px !important;
-    overflow: hidden !important;
-    writing-mode: vertical-rl !important;
-    text-orientation: upright !important;
-    transform: translateY(-50%) !important;
-    font-size: 9px !important;
-    line-height: 1.05 !important;
-    letter-spacing: 0 !important;
-    white-space: nowrap !important;
-    color: #e22b2b !important;
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    text-align: center !important;
+    font-size: clamp(.78rem, 3.4vw, .9rem) !important; max-height: 30px !important; padding: 5px 10px !important; top: -32px !important;
   }
+}
 
-  #game-screen.active .slot-left .player-badge {
-    left: -17px !important;
-    right: auto !important;
-  }
-
-  #game-screen.active .slot-right .player-badge {
-    right: -17px !important;
-    left: auto !important;
-  }
-
-  /* Fit a fuller hand across the phone, while allowing scroll for very large hands. */
-  #game-screen.active #hand-area {
-    height: calc(174px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-
+/* MOBILE FIX v10 - gacanta: 14 kaar hal safar, dhammaan muuqda, geeska bidix ee kaar walba wuxuu muujiyaa lambarka + summada (sida apps-ka kaararka) */
+@media (max-width: 768px) {
   #game-screen.active .hand-cards {
-    justify-content: flex-start !important;
-    gap: 0 !important;
-    height: 64px !important;
-    min-height: 64px !important;
-    padding: 3px 2px !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
+    display: flex !important; flex-flow: row nowrap !important;
+    justify-content: center !important; align-items: flex-start !important;
+    overflow: visible !important; overflow-x: visible !important;
+    width: 100% !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+    gap: 0 !important; padding: 12px 10px 0 !important; box-sizing: border-box !important;
   }
-
   #game-screen.active .hand-cards .card,
   #game-screen.active .hand-cards .card.md {
-    width: clamp(22px, 6.6vw, 28px) !important;
-    min-width: clamp(22px, 6.6vw, 28px) !important;
-    height: clamp(48px, 14.5vw, 58px) !important;
-    max-height: 58px !important;
-    margin-right: 0 !important;
-    border-radius: 4px !important;
+    flex: 0 0 auto !important;
+    width: 13vw !important; min-width: 13vw !important;
+    height: calc(13vw * 1.42) !important; min-height: calc(13vw * 1.42) !important; max-height: calc(13vw * 1.42) !important;
+    /* 14 kaar ayaa si sax ah ugu soo baxaya ballaca shaashadda */
+    margin: 0 calc((100vw - 20px - 13vw) / 13 - 13vw) 0 0 !important;
+    align-items: flex-start !important; justify-content: flex-start !important;
+    padding: 3px 0 0 4px !important; border-width: 1px !important; border-radius: 7px !important;
   }
+  #game-screen.active .hand-cards .card:last-child { margin-right: 0 !important; }
+  #game-screen.active .hand-cards .card .cv { font-size: 15px !important; line-height: 1 !important; }
+  #game-screen.active .hand-cards .card .cs { font-size: 15px !important; line-height: 1 !important; margin-top: 1px !important; }
+  #game-screen.active .hand-cards .card .cv-bot { display: none !important; }
+  #game-screen.active .hand-cards .card.selected { transform: translateY(-12px) !important; z-index: 5 !important; }
 
-  #game-screen.active .hand-cards .card .cv {
-    font-size: 9px !important;
-  }
-
-  #game-screen.active .hand-cards .card .cs {
-    font-size: .78rem !important;
-  }
-
-  #game-screen.active .hand-cards .card .cv-bot {
-    font-size: 8px !important;
-  }
+  #game-screen.active #hand-area { height: calc(122px + 18.5vw + env(safe-area-inset-bottom, 0px)) !important; }
+  #game-screen.active .my-name-badge { bottom: calc(128px + 18.5vw + env(safe-area-inset-bottom, 0px)) !important; }
+  #game-screen.active .my-table-sets { bottom: calc(158px + 18.5vw + env(safe-area-inset-bottom, 0px)) !important; }
 }
 
-/* MOBILE FIX v7 — keep each side name and score in one vertical text flow. */
+/* MOBILE FIX v11 - sets-ka miiska: safaf nadiif ah, set walba kala fog, kaararka yar (set-ka gudihiisa kaliya ayay isku dul dhacaan) */
 @media (max-width: 768px) {
-  #game-screen.active .slot-left .player-badge,
-  #game-screen.active .slot-right .player-badge {
-    display: block !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-orientation: upright !important;
+  #game-screen.active .my-table-sets {
+    display: flex !important; flex-flow: row wrap !important;
+    justify-content: center !important; align-items: flex-start !important;
+    width: 96% !important; max-width: 96% !important;
+    column-gap: 12px !important; row-gap: 5px !important;
+    left: 50% !important; transform: translateX(-50%) !important;
   }
-}
-
-/* MOBILE FIX v8 — upright side names beside the opponent card stacks,
-   sized to the actual name and kept clear of the player's hand below. */
-@media (max-width: 768px) {
-  #game-screen.active .slot-left,
-  #game-screen.active .slot-right {
-    top: 35% !important;
-    width: 28px !important;
-    transform: translateY(-50%) !important;
-    align-items: center !important;
-    overflow: visible !important;
+  #game-screen.active .opened-set {
+    display: flex !important; flex: 0 0 auto !important;
+    padding: 1px !important; border-width: 1px !important; border-radius: 5px !important; gap: 0 !important;
   }
-
-  #game-screen.active .slot-left {
-    left: 17px !important;
-    right: auto !important;
-  }
-
-  #game-screen.active .slot-right {
-    right: 17px !important;
-    left: auto !important;
-  }
-
-  #game-screen.active .slot-left .player-badge,
-  #game-screen.active .slot-right .player-badge {
-    position: absolute !important;
-    top: 50% !important;
-    width: 16px !important;
-    min-width: 16px !important;
-    max-width: 16px !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: min(24vh, 180px) !important;
-    padding: 3px 1px !important;
+  #game-screen.active .opened-set .card,
+  #game-screen.active .opened-set .card.sm {
+    width: 24px !important; min-width: 24px !important; height: 34px !important; min-height: 34px !important; max-height: 34px !important;
+    border-width: 1px !important; border-radius: 4px !important;
+    align-items: flex-start !important; justify-content: flex-start !important; padding: 2px 0 0 2px !important;
     margin: 0 !important;
-    display: block !important;
-    overflow: hidden !important;
-    box-sizing: border-box !important;
-    writing-mode: vertical-rl !important;
-    text-orientation: upright !important;
-    transform: translateY(-50%) !important;
-    font-size: clamp(8px, 2.5vw, 10px) !important;
-    line-height: 1.15 !important;
-    letter-spacing: 0 !important;
-    white-space: nowrap !important;
-    text-align: center !important;
-    color: #e22b2b !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, .9) !important;
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
   }
-
-  #game-screen.active .slot-left .player-badge {
-    left: -17px !important;
-    right: auto !important;
-  }
-
-  #game-screen.active .slot-right .player-badge {
-    right: -17px !important;
-    left: auto !important;
-  }
-}
-
-/* MOBILE FIX v9 — compact vertical name badges matching the supplied reference. */
-@media (max-width: 768px) {
-  #game-screen.active .slot-left .player-badge,
-  #game-screen.active .slot-right .player-badge {
-    position: absolute !important;
-    top: 50% !important;
-    width: 22px !important;
-    min-width: 22px !important;
-    max-width: 22px !important;
-    height: 108px !important;
-    min-height: 82px !important;
-    max-height: min(22vh, 118px) !important;
-    padding: 7px 3px !important;
-    margin: 0 !important;
-    display: block !important;
-    overflow: hidden !important;
-    box-sizing: border-box !important;
-    writing-mode: vertical-rl !important;
-    text-orientation: mixed !important;
-    transform: translateY(-50%) !important;
-    font-size: 9px !important;
-    font-weight: 700 !important;
-    line-height: 1.1 !important;
-    letter-spacing: 0 !important;
-    white-space: nowrap !important;
-    text-align: center !important;
-    color: #f2d15b !important;
-    background: rgba(8, 17, 28, .97) !important;
-    border: 1px solid #d4a017 !important;
-    border-radius: 999px !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, .55) !important;
-  }
-
-  #game-screen.active .slot-left .player-badge {
-    left: -17px !important;
-    right: auto !important;
-  }
-
-  #game-screen.active .slot-right .player-badge {
-    right: -17px !important;
-    left: auto !important;
-  }
-
-  #game-screen.active .slot-left .player-badge .player-score,
-  #game-screen.active .slot-right .player-badge .player-score {
-    margin: 0 !important;
-    color: #f2d15b !important;
-    font-size: inherit !important;
-  }
-}
-
-/* MOBILE FIX v10 — inset side cards and opened sets so they don't sit under badges. */
-@media (max-width: 768px) {
-  #game-screen.active .slot-left .opponent-cards,
-  #game-screen.active .slot-left .opponent-table-sets {
-    transform: translateX(10px) !important;
-  }
-
-  #game-screen.active .slot-right .opponent-cards,
-  #game-screen.active .slot-right .opponent-table-sets {
-    transform: translateX(-10px) !important;
-  }
+  #game-screen.active .opened-set .card + .card { margin-left: -9px !important; }   /* kaararka set-ka gudihiisa */
+  #game-screen.active .opened-set .card .cv { font-size: 10px !important; line-height: 1 !important; }
+  #game-screen.active .opened-set .card .cs { font-size: 10px !important; line-height: 1 !important; }
+  #game-screen.active .opened-set .card .cv-bot { display: none !important; }
 }

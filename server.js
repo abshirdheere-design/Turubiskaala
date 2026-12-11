@@ -4632,6 +4632,27 @@ io.on('connection', socket => {
     io.to(myRoomId).emit('timerResumed');
   });
 
+  socket.on('reclaimControl', () => {
+    const room = rooms[myRoomId];
+    if (!room || !room.gameStarted) return;
+    const me = room.players.find(p => p.id === socket.id);
+    if (!me || !me.isBot || !(me.autoBot || me.timeoutAsBot)) return;
+    me.isBot = false; me.autoBot = false; me.autoBotAt = null;
+    me.timeoutAsBot = false; me.timeoutStreak = 0;
+    io.to(myRoomId).emit('notification', `✅ ${me.name} dib ayuu u qaatay ciyaarta.`);
+    socket.emit('startHand', me.hand);
+    if (room.discardPile.length > 0) socket.emit('updateDiscardPile', room.discardPile[room.discardPile.length - 1]);
+    broadcastTableUI(myRoomId);
+    updateRoomPlayers(myRoomId);
+    const cur = room.players[room.activePlayerIndex];
+    if (cur && cur.id === socket.id && !room.isPaused) {
+      if (room.turnTimeout) clearTimeout(room.turnTimeout);
+      room.turnTimeout = null;
+      room.turnToken = (room.turnToken || 0) + 1;
+      startTurnTimer(myRoomId);
+    }
+  });
+
   socket.on('getLeaderboard', () => {
     socket.emit('leaderboardUpdate', { leaderboard: getLeaderboardData() });
   });

@@ -1881,7 +1881,7 @@ async function joinGame(mode = 'random') {
   const pendingResume = getPendingResume(name);
   if (pendingResume) name = pendingResume.name;
   myName = name;
-  inGame = false;
+  inGame = false; releaseScreenAwake(); updateBotTakeoverBanner(null);
   players = [];
   pendingResumeRequested = Boolean(pendingResume);
   if (pendingResume) sessionStorage.setItem(SESSION_KEY, pendingResume.token);
@@ -2825,7 +2825,7 @@ function handleGameOverData(resultsFromBackendOrLogic) {
   socket.on('joinRejected', data => {
     stopWaitingCountdown();
     pendingResumeRequested = false;
-    inGame = false;
+    inGame = false; releaseScreenAwake(); updateBotTakeoverBanner(null);
     sessionStorage.removeItem(SESSION_KEY);
     showScreen('setup');
     showNotification(data?.message || 'Magacan ciyaarta hore ayaa loo isticmaalayaa. Dooro magac kale.');
@@ -2906,6 +2906,7 @@ function handleGameOverData(resultsFromBackendOrLogic) {
   });
 
   socket.on('matchFound', data => {
+    keepScreenAwake();
     stopWaitingCountdown();
     socketRoomReady = true;
     renderRoomLabel(data?.roomNumber);
@@ -2941,6 +2942,7 @@ function handleGameOverData(resultsFromBackendOrLogic) {
     if (data.barrierHistory && data.barrierHistory.length > 0) barrierHistory = data.barrierHistory;
     if (socket) {
       const me = players.find(p => p && p.id === socket.id);
+      updateBotTakeoverBanner(me);
       if (me) {
         myScore = me.points || 0;
         isOpened = me.isOpened;
@@ -3742,8 +3744,37 @@ socket.on('receiveChat', data => {
   setInterval(() => { if (socket && socket.connected) socket.emit('ping_keep_alive'); }, 25000);
 }
 
+let wakeLock = null;
+async function keepScreenAwake() {
+  try {
+    if (!('wakeLock' in navigator) || wakeLock) return;
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+  } catch (e) { wakeLock = null; }
+}
+function releaseScreenAwake() {
+  try { if (wakeLock) wakeLock.release(); } catch (e) {}
+  wakeLock = null;
+}
+
+function updateBotTakeoverBanner(me) {
+  let el = document.getElementById('bot-takeover-banner');
+  const show = !!(me && me.isBot && inGame);
+  if (!show) { if (el) el.remove(); return; }
+  if (el) return;
+  el = document.createElement('div');
+  el.id = 'bot-takeover-banner';
+  el.style.cssText = 'position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:9999;display:flex;gap:8px;align-items:center;background:#0d1e24;border:1px solid #d4a017;color:#fff;border-radius:999px;padding:6px 8px 6px 14px;font-size:.8rem;box-shadow:0 4px 14px rgba(0,0,0,.5)';
+  el.innerHTML = '<span>\u{1F916} Robot ayaa kaa ciyaaraya</span><button type="button" style="background:#27ae60;color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:700">Dib u qaado</button>';
+  el.querySelector('button').onclick = () => { if (socket) socket.emit('reclaimControl'); el.remove(); };
+  document.body.appendChild(el);
+}
+
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && socket && inGame) socket.emit('request_sync');
+  if (document.visibilityState === 'visible') {
+    if (inGame) keepScreenAwake();   // browser-ku wuu sii daayaa marka tab-ka la beddelo
+    if (socket && inGame) socket.emit('request_sync');
+  }
 });
 
 document.addEventListener('click', event => {

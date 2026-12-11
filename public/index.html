@@ -86,17 +86,21 @@
     <div class="auth-section">
       <div id="auth-status" class="auth-status"></div>
       <form id="auth-login-area" class="auth-login-area" onsubmit="event.preventDefault()">
+        <p class="auth-help" style="margin:0 0 8px;font-size:.78rem;line-height:1.35;opacity:.85;text-align:center">
+        Xisaab ma lihid? Qor magac iyo 4 lambar oo aad xusuusan doonto, kadib riix <b>Gal / Diiwaangeli</b>.<br>
+        Marka xigta, isla magaca iyo lambarka geli.
+      </p>
         <div class="auth-row">
-          <input id="auth-name-input" type="text" placeholder="Magac gali" aria-label="Magacaaga" maxlength="15" autocomplete="username" class="auth-input" />
-          <input id="auth-pin-input" type="password" placeholder="Password" aria-label="PIN afar lambar ah" maxlength="4" pattern="\d{4}" inputmode="numeric" autocomplete="current-password" class="auth-input auth-pin" />
+          <input id="auth-name-input" type="text" placeholder="Magacaaga" aria-label="Magacaaga" maxlength="15" autocomplete="username" class="auth-input" />
+          <input id="auth-pin-input" type="password" placeholder="PIN (4 lambar)" aria-label="PIN afar lambar ah" maxlength="4" pattern="\d{4}" inputmode="numeric" autocomplete="current-password" class="auth-input auth-pin" />
         </div>
         <div class="auth-row auth-btn-row">
-          <button id="btn-auth-login" class="btn-auth" type="button" onclick="handleAuthSubmit('login')">Gal</button>
-          <button id="btn-auth-register" class="btn-auth btn-auth-alt" type="button" style="display:none" onclick="handleAuthSubmit('register')">Diiwaangeli</button>
+          <button id="btn-auth-login" class="btn-auth" type="button" style="display:none" onclick="handleAuthSubmit('login')">Gal</button>
+          <button id="btn-auth-register" class="btn-auth btn-auth-alt" type="button" style="display:inline-block;min-width:170px" onclick="handleAuthSubmit('register')">Gal / Diiwaangeli</button>
         </div>
 
         <!-- 🔹 PULSANTE FACEBOOK AGGIUNTO QUI 🔹 -->
-        <div class="auth-row" style="margin-top: 10px; justify-content: center;">
+        <div class="auth-row" style="margin-top: 10px; justify-content: center; display:none">
           <a href="/api/auth/facebook" class="btn-facebook">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" style="margin-right: 8px;">
               <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
@@ -105,7 +109,7 @@
           </a>
         </div>
 
-        <div class="auth-meta">
+        <div class="auth-meta" style="display:none">
           <span id="auth-mode-label" class="auth-mode-label">Gal</span>
           <span> · </span>
           <a id="auth-toggle-link" href="#" class="auth-toggle" onclick="event.preventDefault();toggleAuthMode()">Xisab cusub? Diiwaangeli</a>
