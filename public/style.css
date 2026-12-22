@@ -2358,3 +2358,73 @@ body:has(#setup-screen.active .auth-status .auth-logged-in) > #hdr-online-users 
     font-size: .55rem !important;
   }
 }
+
+/* ═══ SOO GAL: muuqaal cusub (miiska cagaaran + kaarka dhalaalaya, tallaabooyin 1-2, iconno gudaha goobaha) ═══ */
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-section {
+  position: relative !important; overflow: hidden !important;
+  max-width: 360px !important; padding: 26px 20px 20px !important;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(34,139,84,.28), transparent 60%),
+    linear-gradient(180deg, rgba(14,28,24,.92), rgba(8,16,18,.94)) !important;
+  border: 1px solid rgba(244,210,122,.22) !important; border-radius: 22px !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06) !important;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-section::before {
+  content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, #f4d27a, transparent); opacity: .85;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-section::after {
+  content: "♠ ♥ ♣ ♦"; position: absolute; right: -6px; bottom: -16px;
+  font-size: 4.4rem; line-height: 1; letter-spacing: .08em; white-space: nowrap;
+  color: rgba(244,210,122,.045); pointer-events: none; transform: rotate(-8deg);
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-login-area { position: relative; z-index: 1; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-title {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 0 0 14px !important; font-size: 1.35rem !important; font-weight: 800 !important;
+  letter-spacing: .02em !important; text-transform: none !important; color: #fff !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-title::before, #setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-title::after {
+  content: "♠"; font-size: .9rem; color: #f4d27a; opacity: .9;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-steps {
+  list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 9px;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-steps li {
+  display: flex; align-items: flex-start; gap: 11px; text-align: left;
+  font-size: .8rem; line-height: 1.45; color: #b6c2c7;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-steps b { color: #f4d27a; font-weight: 700; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-step-no {
+  flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .72rem; font-weight: 800; color: #1a1400;
+  background: linear-gradient(180deg, #f6cf55, #d4a017);
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-row { gap: 11px !important; margin: 0 0 12px !important; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-field { position: relative; display: block; width: 100%; margin: 0; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-field-icon {
+  position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+  color: #6f8189; pointer-events: none; transition: color .15s;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-field:focus-within .auth-field-icon { color: #f4d27a; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-input {
+  height: 50px !important; padding: 0 16px 0 44px !important;
+  background: rgba(255,255,255,.055) !important; border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 14px !important; font-size: 1rem !important; color: #fff !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-input:focus {
+  background: rgba(255,255,255,.08) !important;
+  border-color: #f4d27a !important; box-shadow: 0 0 0 3px rgba(244,210,122,.18) !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-pin { letter-spacing: .4em !important; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-pin::placeholder { letter-spacing: .02em !important; }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth, #setup-screen:not(:has(.auth-status .auth-logged-in)) #btn-auth-register {
+  height: 52px !important; border-radius: 14px !important; font-size: 1.02rem !important;
+  background: linear-gradient(180deg, #f8d56a 0%, #e0aa1c 100%) !important; color: #231a00 !important;
+  box-shadow: 0 8px 20px rgba(224,170,28,.30), inset 0 1px 0 rgba(255,255,255,.45) !important;
+  transition: transform .12s ease, filter .15s ease !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth:hover { filter: brightness(1.06); }
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth:active { transform: translateY(1px) scale(.995) !important; }
