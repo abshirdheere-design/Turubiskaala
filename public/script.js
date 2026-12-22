@@ -1260,11 +1260,6 @@ function renderHand() {
       el.style.boxShadow = '0 0 12px #ffcc00';
       el.style.borderRadius = '8px';
     }
-    if (card.group) {
-      el.classList.add('has-group');
-      el.dataset.group = String(card.group);
-      el.style.setProperty('--gc', GROUP_COLORS[(card.group - 1) % GROUP_COLORS.length]);
-    }
     el.addEventListener('click', () => toggleCard(idx));
     el.draggable = true;
     el.addEventListener('dragstart', (e) => {
@@ -1436,14 +1431,35 @@ function getPlayerScoreMarkup(playerName) {
   return `<span class="${scoreClass}" aria-label="Dhibco ${sign}${net}">(${sign}${net})</span>`;
 }
 
+// Mobile: magacyada dhinacyada (bidix/midig) waa qarsoon yihiin; kooxdan way soo muuqdaan muddo yar kadibna dib u qarsoomaan (CSS: .name-peek).
+const NAME_PEEK_MS = 3000;
+function peekOpponentName(position) {
+  const slot = $(`slot-${position}`);
+  if (!slot) return;
+  slot.classList.add('name-peek');
+  clearTimeout(slot._peekTimer);
+  slot._peekTimer = setTimeout(() => slot.classList.remove('name-peek'), NAME_PEEK_MS);
+}
+
+// Inta ciyaarta socoto, magacyada dhinacyada si iskood ah ayay u soo baxaan (geeska) ka dibna dib ugu laabtaan.
+const NAME_PEEK_EVERY_MS = 12000;
+setInterval(() => {
+  const gs = $('game-screen');
+  if (!gs || !gs.classList.contains('active')) return;
+  if (document.hidden) return;
+  ['left', 'right'].forEach(peekOpponentName);
+}, NAME_PEEK_EVERY_MS);
+
 function renderOpponentSlot(position, opponentName, count, active, opened, sets, isBot, oppPlayerId) {
   const badge = $(`badge-${position}`), cardsEl = $(`cards-${position}`);
   if (!badge || !cardsEl) return;
-  if (!opponentName) { badge.textContent = 'Sugaya...'; badge.className = 'player-badge'; cardsEl.innerHTML = ''; return; }
+  const peekSlot = $(`slot-${position}`);
+  if (!opponentName) { badge.textContent = 'Sugaya...'; badge.className = 'player-badge'; cardsEl.innerHTML = ''; if (peekSlot) delete peekSlot.dataset.shownName; return; }
   const botIcon = isBot ? ' 🤖' : '';
   const scoreMarkup = getPlayerScoreMarkup(opponentName);
   badge.innerHTML = `${escapeHistoryHtml(opponentName)}${botIcon}${opened ? ' ✓' : ''} ${scoreMarkup}`;
   badge.className = active ? 'player-badge active' : 'player-badge';
+  if (peekSlot && peekSlot.dataset.shownName !== opponentName) { peekSlot.dataset.shownName = opponentName; peekOpponentName(position); }
   cardsEl.innerHTML = '';
   if (sets && sets.length > 0) {
     sets.forEach((set, setIdx) => {
@@ -1540,7 +1556,6 @@ function handleDrop(targetIdx) {
   renderHand();
 }
 
-const GROUP_COLORS = ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f', '#9b59b6', '#e67e22'];
 let sortMode = 'suit';   // 'suit' = summada, 'rank' = lambarka (Kd Ks Kh Kc isku xiga)
 
 function handleSort() {
@@ -1564,26 +1579,6 @@ function handleSort() {
     showNotification('Sort: lambarka (K K K K, Q Q Q Q...). Mar kale riix = summada.');
   }
   myHand = myHand.map(c => ({ ...c, selected: false }));
-  renderHand();
-}
-
-// Kooxee: kaararka aad taabatay (la doortay) isku xir, isku dhow, oo midab isku mid ah ku calaamadee. Jiidid lama baahna.
-function handleGroupSelected() {
-  const sel = myHand.filter(c => c.selected);
-  if (sel.length < 2) { showNotification('Taabo 2 kaar ama ka badan, kadib riix Kooxee.'); return; }
-  const firstIdx = myHand.findIndex(c => c.selected);
-  const gid = Math.max(0, ...myHand.map(c => c.group || 0)) + 1;
-  const grouped = sel.map(c => ({ ...c, group: gid, selected: false }));
-  const before = myHand.slice(0, firstIdx);
-  const after = myHand.slice(firstIdx).filter(c => !c.selected);
-  myHand = [...before, ...grouped, ...after];
-  renderHand();
-}
-
-// Ka saar koox: kaararka la doortay kooxdooda ka saar; haddii aan wax la dooran, dhammaan kooxaha tirtir.
-function handleUngroupSelected() {
-  const anySel = myHand.some(c => c.selected);
-  myHand = myHand.map(c => (anySel ? c.selected : true) ? { ...c, group: undefined, selected: false } : c);
   renderHand();
 }
 
@@ -3934,12 +3929,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnReset) btnReset.addEventListener('click', handleReset);
   const btnSort = $('btn-sort');
   if (btnSort) btnSort.addEventListener('click', handleSort);
-  const btnGroupSel = $('btn-group-selected');
-  if (btnGroupSel) btnGroupSel.addEventListener('click', handleGroupSelected);
-  const btnUngroupSel = $('btn-ungroup-selected');
-  if (btnUngroupSel) btnUngroupSel.addEventListener('click', handleUngroupSelected);
   const btnTuur = $('btn-tuur');
   if (btnTuur) btnTuur.addEventListener('click', handleTuur);
+  ['left', 'right'].forEach(pos => {
+    const slot = $(`slot-${pos}`);
+    if (slot) slot.addEventListener('click', () => peekOpponentName(pos));
+  });
 
   const btnAddBots = $('btn-add-bots');
   if (btnAddBots) {
@@ -3966,23 +3961,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (socket) socket.emit('resumeTimer');
         btnPause.textContent = 'Isuga'; btnPause.dataset.paused = 'false'; btnPause.style.background = '';
       }
-    });
-  }
-
-  const btnForceReset = $('btn-force-reset');
-  if (btnForceReset) {
-    btnForceReset.addEventListener('click', () => {
-      if (!socket) return;
-      const gameOverModal = $('gameover-modal');
-      if (gameOverModal) gameOverModal.classList.add('hidden');
-      isMyTurn = false;
-      hasDrawn = false;
-      pickedFromDiscard = false;
-      lastPickedDiscardId = null;
-      lastDrawnCardId = null;
-      mustDiscardCardId = null;
-      if (turnTimerInterval) clearInterval(turnTimerInterval);
-      socket.emit('forceResetGame');
     });
   }
 

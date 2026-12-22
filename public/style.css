@@ -890,7 +890,6 @@ body {
   #game-screen.active .btn-gray,
   #game-screen.active .btn-blue,
   #game-screen.active .btn-red { height: 26px !important; min-height: 26px !important; font-size: .56rem !important; padding: 2px !important; border-radius: 6px !important; line-height: 1 !important; width: 100% !important; white-space: nowrap !important; }
-  #game-screen.active #btn-force-reset { height: 26px !important; min-height: 26px !important; font-size: .56rem !important; padding: 2px !important; border-radius: 6px !important; line-height: 1 !important; width: 100% !important; white-space: nowrap !important; }
 }
 
 /* ==========================================================================
@@ -2095,8 +2094,7 @@ body:has(#setup-screen.active .auth-status .auth-logged-in) > #hdr-online-users 
   #game-screen.active .btn-green,
   #game-screen.active .btn-gray,
   #game-screen.active .btn-blue,
-  #game-screen.active .btn-red,
-  #game-screen.active #btn-force-reset { height: 38px !important; min-height: 38px !important; font-size: .72rem !important; padding: 3px !important; border-radius: 8px !important; }
+  #game-screen.active .btn-red { height: 38px !important; min-height: 38px !important; font-size: .72rem !important; padding: 3px !important; border-radius: 8px !important; }
   #game-screen.active .score-info { width: 64px !important; font-size: .6rem !important; }
 }
 
@@ -2199,8 +2197,7 @@ body:has(#setup-screen.active .auth-status .auth-logged-in) > #hdr-online-users 
   #game-screen.active .btn-green,
   #game-screen.active .btn-gray,
   #game-screen.active .btn-blue,
-  #game-screen.active .btn-red,
-  #game-screen.active #btn-force-reset { height: 40px !important; min-height: 40px !important; }
+  #game-screen.active .btn-red { height: 40px !important; min-height: 40px !important; }
 
   /* Header: qoraal weyn oo la akhriyi karo */
   #game-screen.active #game-header { height: 46px !important; min-height: 46px !important; }
@@ -2322,5 +2319,42 @@ body:has(#setup-screen.active .auth-status .auth-logged-in) > #hdr-online-users 
 #setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-row[style*="display:none"],
 #setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-row[style*="display: none"] { display: none !important; }  /* safka Facebook ee la qariyay */
 
-/* Kooxaha kaararka gacanta: xariiq midab leh hoosta kaarka (taabasho, jiidid lama baahna) */
-.hand-cards .card.has-group { box-shadow: inset 0 -6px 0 var(--gc, #d4a017); }
+
+/* MOBILE: magacyada bidix/midig waa TAAGAN (xarfo hoos u qoran, sida tusaalaha), way dul fuulaan kaararka ciyaartoyga, waxayna ka soo baxaan geeska shaashadda xoogaa, kadibna dib ugu laabtaan geeskooda. Waxaa maamula .name-peek (script.js). */
+@media (max-width: 768px) {
+  #game-screen.active .slot-left .player-badge,
+  #game-screen.active .slot-right .player-badge {
+    /* taagan: xarfo kasta sadar u gaar ah, kor ilaa hoos */
+    display: block !important;
+    writing-mode: vertical-rl !important; text-orientation: upright !important;
+    width: auto !important; min-width: 18px !important; max-width: none !important;
+    height: max-content !important; min-height: 0 !important; max-height: 170px !important;
+    padding: 7px 3px !important; box-sizing: border-box !important;
+    font-size: .62rem !important; line-height: 1.15 !important; letter-spacing: 0 !important;
+    text-align: center !important; white-space: nowrap !important;
+    overflow: hidden !important; text-overflow: ellipsis !important;
+    border-radius: 999px !important;
+    background: rgba(8, 16, 20, .94) !important; box-shadow: 0 2px 8px rgba(0,0,0,.55) !important;
+    /* dul fuul kaararka */
+    position: absolute !important; top: 50% !important; z-index: 140 !important;
+    /* qarsoon (geeska gudihiisa) */
+    opacity: 0 !important; pointer-events: none !important; animation: none !important;
+    transition: transform .45s cubic-bezier(.22,.8,.3,1), opacity .35s ease !important;
+  }
+  #game-screen.active .slot-left .player-badge  { left: 5px !important;  right: auto !important; transform: translate(-60px, -50%) !important; }
+  #game-screen.active .slot-right .player-badge { right: 5px !important; left: auto !important;  transform: translate(60px, -50%) !important; }
+  #game-screen.active .slot-left.name-peek .player-badge,
+  #game-screen.active .slot-right.name-peek .player-badge {
+    opacity: 1 !important; transform: translate(0, -50%) !important;
+  }
+  #game-screen.active .slot-left.name-peek .player-badge.active,
+  #game-screen.active .slot-right.name-peek .player-badge.active {
+    animation: pulse 1.2s infinite !important;
+  }
+  /* dhibcaha (+1) / (0) hal unug ayay ku jiraan, jiif */
+  #game-screen.active .slot-left .player-badge .player-score,
+  #game-screen.active .slot-right .player-badge .player-score {
+    text-combine-upright: all !important; -webkit-text-combine: horizontal !important;
+    font-size: .55rem !important;
+  }
+}
