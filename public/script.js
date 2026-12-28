@@ -1450,6 +1450,59 @@ setInterval(() => {
   ['left', 'right'].forEach(peekOpponentName);
 }, NAME_PEEK_EVERY_MS);
 
+// ── Giraanta waqtiga (30s): waxay ku wareegtaa magaca ciyaartoyga doorkiisa ──
+const TURN_RING_SECONDS = 30;
+let turnRingStart = 0;            // server turnStartTime (ms)
+let turnRingFallbackKey = '';     // haddii server-ku waqti aanu soo dirin
+let turnRingFallbackStart = 0;
+let turnRingFrozenAt = 0;         // != 0 marka waqtiga la hakiyay (Fasax)
+
+function getTurnRingElapsed() {
+  let start = turnRingStart;
+  if (!start) {
+    if (turnRingFallbackKey !== String(currentTurnId)) { turnRingFallbackKey = String(currentTurnId); turnRingFallbackStart = Date.now(); }
+    start = turnRingFallbackStart;
+  }
+  const now = turnRingFrozenAt || Date.now();
+  return Math.min(TURN_RING_SECONDS, Math.max(0, (now - start) / 1000));
+}
+
+function styleTurnRing(svg) {
+  const rect = svg && svg.firstElementChild;
+  if (!rect) return;
+  rect.style.animationDelay = `-${getTurnRingElapsed().toFixed(2)}s`;
+  rect.style.animationPlayState = turnRingFrozenAt ? 'paused' : 'running';
+}
+
+function layoutTurnRing(badge, svg) {
+  if (!badge || !svg || !svg.isConnected) return;
+  const w = badge.offsetWidth, h = badge.offsetHeight, sw = 3;
+  if (!w || !h) return;
+  svg.setAttribute('width', w); svg.setAttribute('height', h);
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const rect = svg.firstElementChild;
+  rect.setAttribute('x', sw / 2); rect.setAttribute('y', sw / 2);
+  rect.setAttribute('width', Math.max(1, w - sw)); rect.setAttribute('height', Math.max(1, h - sw));
+  rect.setAttribute('rx', Math.max(1, Math.min(w, h) / 2 - sw / 2));
+}
+
+function applyTurnRing(badge) {
+  if (!badge) return;
+  const old = badge.querySelector(':scope > .turn-ring');
+  if (old) old.remove();
+  badge.insertAdjacentHTML('beforeend',
+    '<svg class="turn-ring" aria-hidden="true"><rect pathLength="100"></rect></svg>');
+  const svg = badge.lastElementChild;
+  layoutTurnRing(badge, svg);
+  styleTurnRing(svg);
+  // badge-yada waxay leeyihiin transition .3s, markaa mar kale cabbir kadib
+  setTimeout(() => layoutTurnRing(badge, svg), 380);
+}
+
+function refreshTurnRings() {
+  document.querySelectorAll('.turn-ring').forEach(styleTurnRing);
+}
+
 function renderOpponentSlot(position, opponentName, count, active, opened, sets, isBot, oppPlayerId) {
   const badge = $(`badge-${position}`), cardsEl = $(`cards-${position}`);
   if (!badge || !cardsEl) return;
@@ -1459,6 +1512,7 @@ function renderOpponentSlot(position, opponentName, count, active, opened, sets,
   const scoreMarkup = getPlayerScoreMarkup(opponentName);
   badge.innerHTML = `${escapeHistoryHtml(opponentName)}${botIcon}${opened ? ' ✓' : ''} ${scoreMarkup}`;
   badge.className = active ? 'player-badge active' : 'player-badge';
+  if (active) applyTurnRing(badge);
   if (peekSlot && peekSlot.dataset.shownName !== opponentName) { peekSlot.dataset.shownName = opponentName; peekOpponentName(position); }
   cardsEl.innerHTML = '';
   if (sets && sets.length > 0) {
@@ -1536,6 +1590,7 @@ function renderMyBadge() {
   badge.innerHTML = `${escapeHistoryHtml(myName)}${isOpened ? ' ✓' : ''} (Adiga) ${getPlayerScoreMarkup(myName)}`;
   const amActive = socket && currentTurnId === socket.id;
   badge.className = `my-name-badge bold ${amActive ? 'active' : 'gold'}`;
+  if (amActive) applyTurnRing(badge);
 }
 
 function renderAll() {
@@ -2961,10 +3016,12 @@ function handleGameOverData(resultsFromBackendOrLogic) {
     const baddaCardIds = new Set(myHand.filter(c => c.fromDiscard).map(c => c.id));
     players = data.players || [];
     stockCount = data.stockCount;
+    if (data.currentTurnId !== currentTurnId) turnRingFrozenAt = 0;
     currentTurnId = data.currentTurnId;
     const wasMyTurn = isMyTurn;
     isMyTurn = socket && data.currentTurnId === socket.id;
     const serverTurnStartTime = Number(data.turnStartTime) || 0;
+    turnRingStart = serverTurnStartTime;
     if (isMyTurn && (!wasMyTurn || serverTurnStartTime !== lastTurnStartTime)) {
       startTurnTimer(serverTurnStartTime);
       if (!wasMyTurn) showNotification('Kor ka qaado ama tuurista', 2500);
@@ -3717,6 +3774,7 @@ socket.on('receiveChat', data => {
   });
 
   socket.on('timerPaused', data => {
+    if (!turnRingFrozenAt) { turnRingFrozenAt = Date.now(); refreshTurnRings(); }
     clearInterval(turnTimerInterval);
     showNotification(data.message, 6000);
     const btn = $('btn-pause');
@@ -3725,6 +3783,14 @@ socket.on('receiveChat', data => {
   });
 
   socket.on('timerResumed', () => {
+    if (turnRingFrozenAt) {
+      // server-ku wuxuu ugu yaraan 5s ka tagayaa marka la hakiyo (pauseTimeLeft)
+      const frozenElapsed = getTurnRingElapsed();
+      const remaining = Math.max(5, TURN_RING_SECONDS - frozenElapsed);
+      turnRingFrozenAt = 0;
+      turnRingStart = Date.now() - (TURN_RING_SECONDS - remaining) * 1000;
+      refreshTurnRings();
+    }
     showNotification('Waqtiga dib ayuu bilaabmay!', 2000);
     const btn = $('btn-pause');
     if (btn) { btn.textContent = 'Isuga'; btn.dataset.paused = 'false'; btn.style.background = ''; }

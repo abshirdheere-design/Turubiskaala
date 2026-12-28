@@ -2320,44 +2320,6 @@ body:has(#setup-screen.active .auth-status .auth-logged-in) > #hdr-online-users 
 #setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-row[style*="display: none"] { display: none !important; }  /* safka Facebook ee la qariyay */
 
 
-/* MOBILE: magacyada bidix/midig waa TAAGAN (xarfo hoos u qoran, sida tusaalaha), way dul fuulaan kaararka ciyaartoyga, waxayna ka soo baxaan geeska shaashadda xoogaa, kadibna dib ugu laabtaan geeskooda. Waxaa maamula .name-peek (script.js). */
-@media (max-width: 768px) {
-  #game-screen.active .slot-left .player-badge,
-  #game-screen.active .slot-right .player-badge {
-    /* taagan: xarfo kasta sadar u gaar ah, kor ilaa hoos */
-    display: block !important;
-    writing-mode: vertical-rl !important; text-orientation: upright !important;
-    width: auto !important; min-width: 18px !important; max-width: none !important;
-    height: max-content !important; min-height: 0 !important; max-height: 170px !important;
-    padding: 7px 3px !important; box-sizing: border-box !important;
-    font-size: .62rem !important; line-height: 1.15 !important; letter-spacing: 0 !important;
-    text-align: center !important; white-space: nowrap !important;
-    overflow: hidden !important; text-overflow: ellipsis !important;
-    border-radius: 999px !important;
-    background: rgba(8, 16, 20, .94) !important; box-shadow: 0 2px 8px rgba(0,0,0,.55) !important;
-    /* dul fuul kaararka */
-    position: absolute !important; top: 50% !important; z-index: 140 !important;
-    /* qarsoon (geeska gudihiisa) */
-    opacity: 0 !important; pointer-events: none !important; animation: none !important;
-    transition: transform .45s cubic-bezier(.22,.8,.3,1), opacity .35s ease !important;
-  }
-  #game-screen.active .slot-left .player-badge  { left: 5px !important;  right: auto !important; transform: translate(-60px, -50%) !important; }
-  #game-screen.active .slot-right .player-badge { right: 5px !important; left: auto !important;  transform: translate(60px, -50%) !important; }
-  #game-screen.active .slot-left.name-peek .player-badge,
-  #game-screen.active .slot-right.name-peek .player-badge {
-    opacity: 1 !important; transform: translate(0, -50%) !important;
-  }
-  #game-screen.active .slot-left.name-peek .player-badge.active,
-  #game-screen.active .slot-right.name-peek .player-badge.active {
-    animation: pulse 1.2s infinite !important;
-  }
-  /* dhibcaha (+1) / (0) hal unug ayay ku jiraan, jiif */
-  #game-screen.active .slot-left .player-badge .player-score,
-  #game-screen.active .slot-right .player-badge .player-score {
-    text-combine-upright: all !important; -webkit-text-combine: horizontal !important;
-    font-size: .55rem !important;
-  }
-}
 
 /* ═══ SOO GAL: muuqaal cusub (miiska cagaaran + kaarka dhalaalaya, tallaabooyin 1-2, iconno gudaha goobaha) ═══ */
 #setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-section {
@@ -2428,3 +2390,61 @@ body:has(#setup-screen.active .auth-status .auth-logged-in) > #hdr-online-users 
 }
 #setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth:hover { filter: brightness(1.06); }
 #setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth:active { transform: translateY(1px) scale(.995) !important; }
+
+/* ═══ GIRAANTA WAQTIGA (30s) + BIRBIRQID ═══ */
+.turn-ring { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 5; }
+.turn-ring rect {
+  fill: none; stroke: #2ecc71; stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 100; stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 3px rgba(46,204,113,.85));
+  animation: turnRingRun 30s linear both;
+}
+@keyframes turnRingRun {
+  0%   { stroke-dashoffset: 0;    stroke: #2ecc71; }
+  60%  { stroke-dashoffset: 60;   stroke: #2ecc71; }
+  70%  { stroke-dashoffset: 70;   stroke: #f5a623; }
+  82%  { stroke-dashoffset: 82;   stroke: #f5a623; }
+  88%  { stroke-dashoffset: 88;   stroke: #e74c3c; }
+  100% { stroke-dashoffset: 99.6; stroke: #e74c3c; }
+}
+@keyframes turnBlink {
+  0%, 100% { opacity: 1;   box-shadow: 0 0 14px rgba(46,204,113,.85); }
+  50%      { opacity: .45; box-shadow: 0 0 2px  rgba(46,204,113,.15); }
+}
+
+
+/* MOBILE: magacyada bidix/midig = KAABSUL QOTIN (taagan) ah, ku dul fuulaya qaybta hoose ee kaararka. Waxay ka soo baxaan geeska xoogaa, kadibna dib ugu laabtaan. Marka ay tahay doorkooda: way joogaan, way birbirqaan, giraantana way leeyihiin. */
+@media (max-width: 768px), (max-height: 520px), (pointer: coarse) and (max-width: 1180px) {
+  #game-screen.active .slot-left .player-badge,
+  #game-screen.active .slot-right .player-badge {
+    writing-mode: vertical-rl !important; text-orientation: mixed !important;
+    display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; gap: 4px !important;
+    width: auto !important; min-width: 20px !important; max-width: none !important;
+    height: max-content !important; min-height: 0 !important; max-height: 170px !important;
+    padding: 11px 5px !important; font-size: .64rem !important; line-height: 1.2 !important; letter-spacing: 0 !important;
+    white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+    border-radius: 999px !important;
+    background: rgba(8,16,20,.92) !important; border: 2px solid var(--gold) !important; color: var(--gold) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.55) !important;
+    position: absolute !important; top: 68% !important; z-index: 140 !important;
+    /* qarsoon (geeska gudihiisa) */
+    opacity: 0 !important; pointer-events: none !important; animation: none !important;
+    transition: transform .45s cubic-bezier(.22,.8,.3,1), opacity .35s ease !important;
+  }
+  #game-screen.active .slot-left .player-badge  { left: 5px !important;  right: auto !important; transform: translate(-70px, -50%) !important; }
+  #game-screen.active .slot-right .player-badge { right: 5px !important; left: auto !important;  transform: translate(70px, -50%) !important; }
+  /* soo muuqasho (peek) */
+  #game-screen.active .slot-left.name-peek .player-badge,
+  #game-screen.active .slot-right.name-peek .player-badge {
+    opacity: 1 !important; transform: translate(0, -50%) !important;
+  }
+  /* doorkooda: had iyo jeer muuqda, birbirqa, cagaar */
+  #game-screen.active .slot-left .player-badge.active,
+  #game-screen.active .slot-right .player-badge.active,
+  #game-screen.active .slot-left.name-peek .player-badge.active,
+  #game-screen.active .slot-right.name-peek .player-badge.active {
+    opacity: 1 !important; transform: translate(0, -50%) !important;
+    border-color: var(--green) !important; color: var(--green) !important;
+    animation: turnBlink .9s ease-in-out infinite !important;
+  }
+}

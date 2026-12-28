@@ -552,7 +552,11 @@ const httpServer = createServer((req, res) => {
     return;
   }
 
-  const filePath = resolvePublicFile(pathname) || resolvePublicFile('/');
+  // Fayl leh extension (tusaale: .html, .png) oo aan jirin waa inuu soo celiyo 404,
+  // ma aha index.html. Haddii kale Facebook domain-verification (iyo robots/manifest)
+  // way heli doonaan bogga ciyaarta halkii ay ka heli lahaayeen faylkii la sugayay.
+  const hasFileExtension = extname(pathname) !== '';
+  const filePath = resolvePublicFile(pathname) || (hasFileExtension ? null : resolvePublicFile('/'));
   if (!filePath) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not found');
