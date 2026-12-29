@@ -10,6 +10,14 @@ import { explainGameOver } from './gameover-explanation-engine.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
+// Furaha admin-ka (Render → Environment → ADMIN_KEY). Haddii uusan jirin, tirtiridda taariikhda waa ARDAYDA/OFF.
+const ADMIN_KEY = String(process.env.ADMIN_KEY || '').trim();
+function isAdminKey(candidate) {
+  if (!ADMIN_KEY) return false;
+  const a = createHmac('sha256', 'admin-check').update(String(candidate || '')).digest();
+  const b = createHmac('sha256', 'admin-check').update(ADMIN_KEY).digest();
+  return timingSafeEqual(a, b);
+}
 const AUTH_TOKEN_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const FACEBOOK_APP_ID = String(process.env.FACEBOOK_APP_ID || '1752774810183637').trim();
 const FACEBOOK_APP_SECRET = String(process.env.FACEBOOK_APP_SECRET || '').trim();
@@ -545,6 +553,11 @@ const httpServer = createServer((req, res) => {
   }
 
   if (req.method === 'DELETE' && pathname === '/api/winner-history') {
+    if (!isAdminKey(req.headers['x-admin-key'])) {
+      res.writeHead(403, apiHeaders);
+      res.end(JSON.stringify({ ok: false, error: 'admin only' }));
+      return;
+    }
     const summary = winnerHistory.clear();
     res.writeHead(200, apiHeaders);
     res.end(JSON.stringify({ ok: true, ...summary }));
@@ -4665,9 +4678,11 @@ io.on('connection', socket => {
     socket.emit('winnerHistoryUpdate', winnerHistory.getSummary());
   });
 
-  socket.on('clearWinnerHistory', () => {
+  socket.on('clearWinnerHistory', (key, ack) => {
+    if (!isAdminKey(key)) { if (typeof ack === 'function') ack({ ok: false }); return; }
     const summary = winnerHistory.clear();
     io.emit('winnerHistoryUpdate', summary);
+    if (typeof ack === 'function') ack({ ok: true });
   });
 
   socket.on('ping_keep_alive', () => socket.emit('pong_alive'));

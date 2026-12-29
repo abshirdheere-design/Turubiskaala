@@ -2516,3 +2516,6 @@ body:has(#setup-screen.active .auth-status .auth-logged-in) > #hdr-online-users 
 /* Xiriirada sharciga (Privacy / Data deletion) */
 #setup-screen .auth-legal { margin: 12px 0 0; text-align: center; font-size: .74rem; line-height: 1.5; color: rgba(245,248,246,.62); }
 #setup-screen .auth-legal a { color: #ffe082; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Badhanka tirtirista taariikhda: admin keliya */
+html:not(.is-admin) #btn-clear-winner-history { display: none !important; }

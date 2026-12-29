@@ -152,6 +152,23 @@ async function loadWinnerHistory() {
   }
 }
 
+// Admin: furaha waxaa lagu keydiyaa browser-kaaga (localStorage). Fur: https://turubiskaala.onrender.com/?admin=FURAHAAGA (mar kaliya).
+(function initAdminMode() {
+  try {
+    const url = new URL(window.location.href);
+    const key = url.searchParams.get('admin');
+    if (key) {
+      localStorage.setItem('turubkaAdminKey', key);
+      url.searchParams.delete('admin');
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+    if (localStorage.getItem('turubkaAdminKey')) document.documentElement.classList.add('is-admin');
+  } catch (e) { /* ignore */ }
+})();
+function getAdminKey() {
+  try { return localStorage.getItem('turubkaAdminKey') || ''; } catch (e) { return ''; }
+}
+
 async function clearWinnerHistory() {
   if (!winnerHistoryData.totalGames) return;
   const confirmed = window.confirm(
@@ -162,7 +179,8 @@ async function clearWinnerHistory() {
   const button = $('btn-clear-winner-history');
   if (button) button.disabled = true;
   try {
-    const response = await fetch('/api/winner-history', { method: 'DELETE' });
+    const response = await fetch('/api/winner-history', { method: 'DELETE', headers: { 'x-admin-key': getAdminKey() } });
+    if (response.status === 403) { showNotification('Ma haysatid ogolaansho inaad tirtirto.', 3000); return; }
     if (!response.ok) throw new Error('history delete failed');
     renderWinnerHistory(await response.json());
     showNotification('Taariikhda ciyaaraha waa la tirtiray.', 3000);
@@ -2635,7 +2653,7 @@ function buildGameOverStory({
   } else if (fooroWasTransferred) {
     parts.push(
       `Fooradii uu lahaa ${fooroOwnerName || 'milkiilihii hore'} ` +
-      `ayaa ${fooroTarget?.name || 'ciyaaryahanka'} la saaray.`
+      `ayaa ${fooroTarget?.name || 'ciyaaryahanka'} la wareegay.`
     );
   } else if (fooroTarget) {
     parts.push(
