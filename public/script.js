@@ -2635,7 +2635,7 @@ function buildGameOverStory({
   } else if (fooroWasTransferred) {
     parts.push(
       `Fooradii uu lahaa ${fooroOwnerName || 'milkiilihii hore'} ` +
-      `ayaa ${fooroTarget?.name || 'ciyaaryahanka'} la wareegay.`
+      `ayaa ${fooroTarget?.name || 'ciyaaryahanka'} la saaray.`
     );
   } else if (fooroTarget) {
     parts.push(

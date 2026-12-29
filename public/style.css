@@ -2448,3 +2448,71 @@ body:has(#setup-screen.active .auth-status .auth-logged-in) > #hdr-online-users 
     animation: turnBlink .9s ease-in-out infinite !important;
   }
 }
+
+/* ═══ SOO GAL: asalka sawirka (login-bg.jpg) + kaarka dhalaalaya (glass + dahab) ═══
+   MUHIIM: url('login-bg.jpg') waa RELATIVE (ku xiran meesha style.css ku jirto), sidaa darteed
+   waa inuu sawirku ku jiraa isla galka style.css (public). Wuxuu shaqeeyaa server-ka (Render/Node)
+   iyo Live Preview / Live Server labadaba. (url('/login-bg.jpg') wuxuu jebi karaa Live Server.) */
+#setup-screen.active {
+  position: relative;
+  min-height: 100vh; min-height: 100dvh;
+  background:
+    linear-gradient(180deg, rgba(4, 18, 12, 0.55) 0%, rgba(4, 18, 12, 0.86) 100%),
+    url('login-bg.jpg') center top / cover no-repeat;
+  justify-content: center;
+  padding: 28px 16px;
+}
+#setup-screen .logo-title {
+  color: #ffd54f;
+  letter-spacing: 0.14em;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+}
+/* Kaarka Soo gal: glass + dahab (naqshadda cusub) */
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-section {
+  width: min(410px, 92vw) !important; max-width: 410px !important;
+  background: linear-gradient(165deg, rgba(9, 34, 23, 0.68) 0%, rgba(4, 15, 11, 0.78) 100%) !important;
+  backdrop-filter: blur(18px) saturate(135%) !important; -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+  border: 1px solid rgba(255, 215, 90, 0.42) !important; border-radius: 26px !important;
+  padding: 24px 22px 22px !important;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 215, 90, 0.12) inset, 0 1px 0 rgba(255, 255, 255, 0.16) inset !important;
+}
+/* Cinwaanka Soo gal */
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-title {
+  font-size: 1.35rem !important; letter-spacing: 0.04em !important; color: #ffe082 !important;
+  text-align: center !important; margin: 0 0 10px !important;
+}
+/* Tallaabooyinka */
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-steps {
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 215, 90, 0.16); border-radius: 14px;
+  padding: 10px 12px !important; font-size: 0.84rem; color: rgba(245, 248, 246, 0.88);
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-steps li { color: rgba(245, 248, 246, 0.88); }
+/* Sanduuqyada Magaca iyo PIN (sanduuqa laftiisa ayaa leh xariiqda; input-ku waa hufan yahay) */
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-field {
+  background: rgba(2, 10, 7, 0.55); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-field:focus-within {
+  background: rgba(5, 22, 15, 0.78); border-color: #ffd54f; box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.2);
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-field .auth-input,
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .auth-field .auth-input:focus {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; outline: none !important;
+  border-radius: 14px !important; color: #ffffff !important;
+}
+/* Badhanka dahabka ah */
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth-alt, #setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth {
+  width: 100%; border-radius: 14px !important; padding: 13px 18px !important;
+  font-weight: 800 !important; letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #ffe082 0%, #f5b700 55%, #c98a00 100%) !important;
+  color: #07140e !important; border: none !important;
+  box-shadow: 0 12px 28px rgba(245, 183, 0, 0.34) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+#setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth-alt:hover, #setup-screen:not(:has(.auth-status .auth-logged-in)) .btn-auth:hover {
+  transform: translateY(-2px) !important; box-shadow: 0 16px 34px rgba(245, 183, 0, 0.46) !important; filter: none;
+}
+
+/* Xiriirada sharciga (Privacy / Data deletion) */
+#setup-screen .auth-legal { margin: 12px 0 0; text-align: center; font-size: .74rem; line-height: 1.5; color: rgba(245,248,246,.62); }
+#setup-screen .auth-legal a { color: #ffe082; text-decoration: underline; text-underline-offset: 2px; }
